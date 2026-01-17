@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CHY免费域名注册平台</title>
+    <link rel="stylesheet" href="/css/style.css">
+        <link rel="stylesheet" href="/freeyumingzhucei/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 头部 -->
+        <header class="header">
+            <h1>🚀 CHY免费域名注册平台</h1>
+            <p class="subtitle">免费注册二级域名 <strong>xxx.chy本尊.top</strong></p>
+        </header>
+
+        <!-- 统计信息 -->
+        <section class="stats-section">
+            <div class="stats-container">
+                <div class="stat-item">
+                    <span class="stat-number" id="totalDomains">0</span>
+                    <span class="stat-label">总域名数</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" id="activeDomains">0</span>
+                    <span class="stat-label">活跃域名</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" id="recentRegistrations">0</span>
+                    <span class="stat-label">本月新增</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 域名注册表单 -->
+        <section class="registration-section">
+            <div class="form-container">
+                <h2>📝 免费注册域名</h2>
+                <form id="registrationForm">
+                    <div class="input-group">
+                        <label for="subdomain">子域名前缀：</label>
+                        <div class="domain-input-wrapper">
+                            <input type="text" id="subdomain" name="subdomain" required 
+                                   placeholder="输入你想要的域名前缀">
+                            <span class="domain-suffix">.chy本尊.top</span>
+                        </div>
+                        <div class="availability-status" id="availabilityStatus"></div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="password">设置密码：</label>
+                        <input type="password" id="password" name="password" required 
+                               placeholder="至少6位字符，用于保护您的域名">
+                        <div class="password-strength" id="passwordStrength"></div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="confirmPassword">确认密码：</label>
+                        <input type="password" id="confirmPassword" name="confirmPassword" required 
+                               placeholder="再次输入密码">
+                        <div class="password-match" id="passwordMatch"></div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="email">邮箱（可选）：</label>
+                        <input type="email" id="email" name="email" 
+                               placeholder="用于接收重要通知">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="phone">手机号（可选）：</label>
+                        <input type="tel" id="phone" name="phone" 
+                               placeholder="联系方式">
+                    </div>
+
+                    <button type="submit" class="submit-btn" id="submitBtn">
+                        <span class="btn-text">注册域名</span>
+                        <span class="btn-loading" style="display: none;">注册中...</span>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- 使用说明 -->
+        <section class="instructions-section">
+            <h2>💡 使用说明</h2>
+            <div class="instructions-content">
+                <div class="instruction-card">
+                    <h3>🔒 安全保障</h3>
+                    <p>注册成功后会要求您设置密码，只有输入正确密码才能查看和管理您的域名信息。</p>
+                </div>
+                <div class="instruction-card">
+                    <h3>📋 域名规则</h3>
+                    <p>• 支持字母、数字和连字符<br>• 长度2-63个字符<br>• 不能以连字符开头或结尾<br>• 不区分大小写</p>
+                </div>
+                <div class="instruction-card">
+                    <h3>🛡️ 防护机制</h3>
+                    <p>• 防止自动化脚本注册<br>• 请求频率限制<br>• 输入内容安全过滤<br>• CSRF攻击防护</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 页脚 -->
+        <footer class="footer">
+            <p>&copy; 2026 CHY免费域名注册平台 | 所有权利保留</p>
+        </footer>
+    </div>
+
+    <script src="/js/main.js"></script>
+        <script src="/freeyumingzhucei/js/main.js"></script>
+</body>
+</html>

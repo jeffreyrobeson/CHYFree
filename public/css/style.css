@@ -1,0 +1,739 @@
+/* 全局样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #0c0c1d, #1a1a2e, #16213e);
+    min-height: 100vh;
+    color: #e0e0ff;
+    line-height: 1.6;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* 增强的背景动画效果 */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 10% 20%, rgba(0, 255, 255, 0.1) 0%, transparent 20%),
+        radial-gradient(circle at 90% 80%, rgba(255, 0, 255, 0.1) 0%, transparent 20%),
+        radial-gradient(circle at 50% 50%, rgba(0, 219, 222, 0.05) 0%, transparent 30%);
+    pointer-events: none;
+    z-index: -1;
+    animation: cosmicFloat 25s infinite linear;
+}
+
+@keyframes cosmicFloat {
+    0% { transform: translate(0, 0) rotate(0deg); }
+    25% { transform: translate(10px, 15px) rotate(2deg); }
+    50% { transform: translate(0, 0) rotate(0deg); }
+    75% { transform: translate(-10px, -15px) rotate(-2deg); }
+    100% { transform: translate(0, 0) rotate(0deg); }
+}
+
+/* 粒子效果 */
+body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(2px 2px at 20px 30px, #00dbde, transparent),
+        radial-gradient(2px 2px at 40px 70px, rgba(0, 219, 222, 0.8), transparent),
+        radial-gradient(1px 1px at 90px 40px, #fc00ff, transparent),
+        radial-gradient(1px 1px at 130px 80px, rgba(252, 0, 255, 0.8), transparent),
+        radial-gradient(2px 2px at 160px 30px, #00ffb8, transparent);
+    animation: particles 20s linear infinite;
+    z-index: -1;
+    pointer-events: none;
+}
+
+@keyframes particles {
+    0% { transform: translateY(0) rotate(0deg); }
+    100% { transform: translateY(-100%) rotate(360deg); }
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+/* 头部样式 */
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+    color: white;
+    text-shadow: 0 0 20px rgba(0, 219, 222, 0.8);
+    position: relative;
+    padding: 20px 0;
+}
+
+.header::before {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #00dbde, transparent);
+    animation: glowLine 3s ease-in-out infinite alternate;
+}
+
+@keyframes glowLine {
+    from { opacity: 0.3; }
+    to { opacity: 1; }
+}
+
+.header h1 {
+    font-size: 3.2rem;
+    margin-bottom: 10px;
+    animation: enhancedGlow 2s ease-in-out infinite alternate;
+    background: linear-gradient(45deg, #00dbde, #fc00ff, #00ffb8, #00dbde);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-fill-color: transparent;
+    background-size: 400% 400%;
+    position: relative;
+    display: inline-block;
+}
+
+@keyframes enhancedGlow {
+    from { 
+        text-shadow: 0 0 10px #00dbde, 0 0 20px #00dbde, 0 0 30px #00dbde, 0 0 40px #00dbde; 
+    }
+    to { 
+        text-shadow: 0 0 20px #fc00ff, 0 0 30px #fc00ff, 0 0 40px #fc00ff, 0 0 50px #fc00ff; 
+    }
+}
+
+.subtitle {
+    font-size: 1.4rem;
+    opacity: 0.9;
+    font-weight: 300;
+    color: #a0eaff;
+    text-shadow: 0 0 10px rgba(160, 234, 255, 0.5);
+}
+
+/* 统计信息区域 */
+.stats-section {
+    background: rgba(15, 23, 42, 0.9);
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 30px;
+    box-shadow: 
+        0 8px 32px rgba(0, 0, 0, 0.3),
+        0 0 20px rgba(0, 219, 222, 0.2),
+        inset 0 0 20px rgba(0, 219, 222, 0.1);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(0, 219, 222, 0.3);
+    animation: fadeInUp 1s ease-out 0.2s both;
+    position: relative;
+    overflow: hidden;
+    transform: perspective(1000px) rotateX(0deg);
+}
+
+/* 动态边框效果 */
+.stats-section::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, #00dbde, #fc00ff, #00ffb8, #00dbde);
+    background-size: 400% 400%;
+    z-index: -1;
+    border-radius: 22px;
+    animation: gradientBorder 6s ease infinite;
+}
+
+@keyframes gradientBorder {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.stats-container {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 25px;
+    position: relative;
+    z-index: 1;
+}
+
+.stat-item {
+    text-align: center;
+    flex: 1;
+    min-width: 160px;
+    background: rgba(30, 41, 59, 0.7);
+    padding: 25px;
+    border-radius: 15px;
+    border: 1px solid rgba(0, 219, 222, 0.3);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.stat-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(0, 219, 222, 0.2), transparent);
+    transition: left 0.5s;
+}
+
+.stat-item:hover::before {
+    left: 100%;
+}
+
+.stat-item:hover {
+    transform: translateY(-8px) scale(1.05);
+    box-shadow: 0 15px 35px rgba(0, 219, 222, 0.4), 0 5px 15px rgba(0, 0, 0, 0.3);
+    border-color: rgba(0, 255, 255, 0.6);
+}
+
+.stat-number {
+    display: block;
+    font-size: 2.8rem;
+    font-weight: bold;
+    background: linear-gradient(45deg, #00dbde, #fc00ff, #00ffb8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-fill-color: transparent;
+    margin-bottom: 8px;
+    text-shadow: 0 0 15px rgba(0, 219, 222, 0.5);
+    animation: pulseNumber 2s ease-in-out infinite;
+}
+
+@keyframes pulseNumber {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.stat-label {
+    font-size: 1.1rem;
+    color: #a0eaff;
+    font-weight: 300;
+    text-shadow: 0 0 5px rgba(160, 234, 255, 0.3);
+}
+
+/* 表单区域 */
+.registration-section {
+    background: rgba(15, 23, 42, 0.9);
+    border-radius: 20px;
+    padding: 40px;
+    margin-bottom: 30px;
+    box-shadow: 
+        0 8px 32px rgba(0, 0, 0, 0.3),
+        0 0 20px rgba(0, 255, 255, 0.2),
+        inset 0 0 20px rgba(0, 255, 255, 0.1);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(0, 255, 255, 0.3);
+    animation: fadeInUp 1s ease-out 0.4s both;
+    position: relative;
+    overflow: hidden;
+}
+
+.registration-section::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, #00e1ff, #00ffb8, #00dbde, #00e1ff);
+    background-size: 400% 400%;
+    z-index: -1;
+    border-radius: 22px;
+    animation: gradientBorder 8s ease infinite;
+}
+
+.form-container h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #e0e0ff;
+    font-size: 2.2rem;
+    background: linear-gradient(45deg, #00e1ff, #00ffb8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-fill-color: transparent;
+    text-shadow: 0 0 10px rgba(0, 225, 255, 0.3);
+}
+
+.input-group {
+    margin-bottom: 25px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 600;
+    color: #a0eaff;
+    text-shadow: 0 0 5px rgba(160, 234, 255, 0.5);
+    font-size: 1.1rem;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 15px 20px;
+    border: 2px solid rgba(0, 219, 222, 0.3);
+    border-radius: 12px;
+    font-size: 1.1rem;
+    background: rgba(30, 41, 59, 0.7);
+    color: #e0e0ff;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: #00e1ff;
+    box-shadow: 
+        0 0 0 3px rgba(0, 225, 255, 0.3),
+        0 0 20px rgba(0, 225, 255, 0.4),
+        inset 0 2px 10px rgba(0, 225, 255, 0.1);
+    transform: translateY(-2px);
+}
+
+.domain-input-wrapper {
+    position: relative;
+    display: flex;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.domain-input-wrapper input {
+    flex: 1;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    border-right: none;
+}
+
+.domain-suffix {
+    background: linear-gradient(45deg, #00e1ff, #00ffb8);
+    color: #1a1a2e;
+    padding: 15px 20px;
+    border-top-right-radius: 12px;
+    border-bottom-right-radius: 12px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    font-weight: bold;
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.8);
+    box-shadow: -2px 0 10px rgba(0, 225, 255, 0.3);
+}
+
+.availability-status {
+    margin-top: 10px;
+    font-size: 1rem;
+    min-height: 24px;
+    text-align: center;
+    font-weight: 500;
+}
+
+.status-available {
+    color: #4ade80;
+    text-shadow: 0 0 8px rgba(74, 222, 128, 0.4);
+}
+
+.status-unavailable {
+    color: #f87171;
+    text-shadow: 0 0 8px rgba(248, 113, 113, 0.4);
+}
+
+.status-checking {
+    color: #fbbf24;
+    text-shadow: 0 0 8px rgba(251, 191, 36, 0.4);
+}
+
+/* 密码强度指示器 */
+.password-strength {
+    margin-top: 10px;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.2);
+}
+
+.strength-weak { 
+    background: linear-gradient(90deg, #ef4444, #f87171); 
+    width: 33%; 
+    height: 100%;
+    border-radius: 4px;
+    animation: strengthBar 0.5s ease;
+}
+
+.strength-medium { 
+    background: linear-gradient(90deg, #f59e0b, #fbbf24); 
+    width: 66%; 
+    height: 100%;
+    border-radius: 4px;
+    animation: strengthBar 0.5s ease;
+}
+
+.strength-strong { 
+    background: linear-gradient(90deg, #10b981, #34d399); 
+    width: 100%; 
+    height: 100%;
+    border-radius: 4px;
+    animation: strengthBar 0.5s ease;
+}
+
+@keyframes strengthBar {
+    from { width: 0; }
+}
+
+.password-match {
+    margin-top: 10px;
+    font-size: 1rem;
+    min-height: 24px;
+    text-align: center;
+}
+
+.match-valid { 
+    color: #4ade80; 
+    text-shadow: 0 0 8px rgba(74, 222, 128, 0.4);
+}
+.match-invalid { 
+    color: #f87171; 
+    text-shadow: 0 0 8px rgba(248, 113, 113, 0.4);
+}
+
+/* 提交按钮 */
+.submit-btn {
+    width: 100%;
+    padding: 18px;
+    background: linear-gradient(45deg, #00e1ff, #00ffb8, #00dbde, #00e1ff);
+    background-size: 300% 300%;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-weight: bold;
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.8);
+    box-shadow: 
+        0 5px 15px rgba(0, 225, 255, 0.4),
+        inset 0 2px 10px rgba(255, 255, 255, 0.2);
+    animation: gradientShift 3s ease infinite;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.submit-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    transition: 0.6s;
+}
+
+.submit-btn:hover::before {
+    left: 100%;
+}
+
+.submit-btn:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 
+        0 8px 25px rgba(0, 225, 255, 0.6),
+        0 0 30px rgba(0, 225, 255, 0.4),
+        inset 0 2px 15px rgba(255, 255, 255, 0.3);
+    filter: brightness(1.1);
+}
+
+.submit-btn:active {
+    transform: translateY(1px) scale(0.98);
+}
+
+.submit-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none;
+    filter: grayscale(0.5);
+}
+
+.btn-loading {
+    display: none;
+}
+
+.submit-btn.loading .btn-text {
+    display: none;
+}
+
+.submit-btn.loading .btn-loading {
+    display: inline-block;
+}
+
+/* 使用说明区域 */
+.instructions-section {
+    background: rgba(15, 23, 42, 0.9);
+    border-radius: 20px;
+    padding: 40px;
+    margin-bottom: 30px;
+    box-shadow: 
+        0 8px 32px rgba(0, 0, 0, 0.3),
+        0 0 20px rgba(147, 51, 234, 0.2),
+        inset 0 0 20px rgba(147, 51, 234, 0.1);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(147, 51, 234, 0.3);
+    animation: fadeInUp 1s ease-out 0.6s both;
+    position: relative;
+    overflow: hidden;
+}
+
+.instructions-section::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, #8b5cf6, #d946ef, #ec4899, #8b5cf6);
+    background-size: 400% 400%;
+    z-index: -1;
+    border-radius: 22px;
+    animation: gradientBorder 10s ease infinite;
+}
+
+.instructions-section h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #e0e0ff;
+    background: linear-gradient(45deg, #a78bfa, #c084fc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-fill-color: transparent;
+    font-size: 2.2rem;
+    text-shadow: 0 0 10px rgba(167, 139, 250, 0.3);
+}
+
+.instructions-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 25px;
+    position: relative;
+    z-index: 1;
+}
+
+.instruction-card {
+    background: rgba(30, 41, 59, 0.7);
+    padding: 25px;
+    border-radius: 15px;
+    border-left: 4px solid #a78bfa;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: 1px solid rgba(167, 139, 250, 0.3);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.instruction-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(167, 139, 250, 0.2), transparent);
+    transition: left 0.5s;
+}
+
+.instruction-card:hover::before {
+    left: 100%;
+}
+
+.instruction-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 15px 35px rgba(167, 139, 250, 0.4), 0 5px 15px rgba(0, 0, 0, 0.3);
+    border-left: 4px solid #00e1ff;
+    border-color: rgba(167, 139, 250, 0.6);
+}
+
+.instruction-card h3 {
+    color: #c084fc;
+    margin-bottom: 15px;
+    font-weight: 600;
+    font-size: 1.3rem;
+    text-shadow: 0 0 8px rgba(192, 132, 252, 0.3);
+}
+
+.instruction-card p {
+    color: #c0c0e0;
+    line-height: 1.7;
+    font-size: 1.05rem;
+}
+
+/* 页脚 */
+.footer {
+    text-align: center;
+    color: rgba(192, 224, 255, 0.9);
+    margin-top: 30px;
+    padding: 30px 20px;
+    font-size: 1rem;
+    text-shadow: 0 0 10px rgba(0, 219, 222, 0.5);
+    position: relative;
+    border-top: 1px solid rgba(0, 219, 222, 0.2);
+}
+
+.footer::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: 10%;
+    right: 10%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #00e1ff, transparent);
+    animation: footerGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes footerGlow {
+    from { opacity: 0.4; }
+    to { opacity: 1; }
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .container {
+        padding: 15px;
+    }
+    
+    .header h1 {
+        font-size: 2.2rem;
+    }
+    
+    .subtitle {
+        font-size: 1.1rem;
+    }
+    
+    .stats-container {
+        flex-direction: column;
+        gap: 20px;
+    }
+    
+    .stat-item {
+        min-width: auto;
+    }
+    
+    .registration-section {
+        padding: 25px;
+    }
+    
+    .instructions-content {
+        grid-template-columns: 1fr;
+    }
+    
+    .form-container h2 {
+        font-size: 1.8rem;
+    }
+}
+
+/* 动画效果 */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 加载动画 */
+.loading-spinner {
+    display: inline-block;
+    width: 24px;
+    height: 24px;
+    border: 3px solid rgba(255,255,255,.3);
+    border-radius: 50%;
+    border-top-color: #fff;
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* 成功/错误提示 */
+.notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 18px 25px;
+    border-radius: 12px;
+    color: white;
+    font-weight: 500;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    z-index: 10000;
+    transform: translateX(120%);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+}
+
+.notification.show {
+    transform: translateX(0);
+}
+
+.notification.success {
+    background: linear-gradient(45deg, #10b981, #34d399);
+}
+
+.notification.error {
+    background: linear-gradient(45deg, #ef4444, #f87171);
+}
+
+.notification.warning {
+    background: linear-gradient(45deg, #f59e0b, #fbbf24);
+    color: #333;
+}

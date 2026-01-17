@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>域名管理 - CHY免费域名注册平台</title>
+    <link rel="stylesheet" href="/css/manage.css">
+        <link rel="stylesheet" href="/freeyumingzhucei/css/manage.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 头部 -->
+        <header class="header">
+            <h1>🔗 域名管理中心</h1>
+            <p class="subtitle" id="domainDisplay">正在加载域名信息...</p>
+        </header>
+
+        <!-- 密码验证区域 -->
+        <section class="auth-section" id="authSection">
+            <div class="auth-container">
+                <h2>🔒 身份验证</h2>
+                <p>请输入您的域名密码以查看和管理域名信息</p>
+                
+                <form id="authForm">
+                    <div class="input-group">
+                        <label for="authPassword">域名密码：</label>
+                        <input type="password" id="authPassword" name="password" required 
+                               placeholder="请输入注册时设置的密码">
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">
+                        <span class="btn-text">验证身份</span>
+                        <span class="btn-loading" style="display: none;">验证中...</span>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- 域名信息展示区域 -->
+        <section class="domain-info-section" id="domainInfoSection" style="display: none;">
+            <div class="info-container">
+                <div class="domain-details">
+                    <h2>📋 域名基本信息</h2>
+                    <div class="detail-grid">
+                        <div class="detail-item">
+                            <span class="label">完整域名：</span>
+                            <span class="value" id="fullDomain"></span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="label">注册时间：</span>
+                            <span class="value" id="createdAt"></span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="label">最后访问：</span>
+                            <span class="value" id="lastAccessed"></span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="label">状态：</span>
+                            <span class="value status-active" id="status">活跃</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DNS记录管理 -->
+                <div class="dns-management">
+                    <h2>⚙️ DNS记录管理</h2>
+                    <div class="dns-controls">
+                        <button class="add-record-btn" id="addRecordBtn">添加记录</button>
+                        <button class="save-dns-btn" id="saveDnsBtn" disabled>保存更改</button>
+                    </div>
+                    
+                    <div class="dns-records-container">
+                        <table class="dns-table" id="dnsTable">
+                            <thead>
+                                <tr>
+                                    <th>类型</th>
+                                    <th>主机记录</th>
+                                    <th>记录值</th>
+                                    <th>TTL</th>
+                                    <th>操作</th>
+                                </tr>
+                            </thead>
+                            <tbody id="dnsTableBody">
+                                <!-- 动态生成DNS记录行 -->
+                            </tbody>
+                        </table>
+                        <div class="empty-state" id="emptyDnsState">
+                            <p>暂无DNS记录</p>
+                            <button class="add-record-btn-small" id="addFirstRecord">添加第一条记录</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 域名托管建议区 -->
+                <div class="recommendation-zone">
+                    <h2>💡 推荐操作</h2>
+                    <div class="recommendation-actions">
+                        <button class="tutorial-btn" id="tutorialBtn">查看域名托管教程</button>
+                    </div>
+                </div>
+
+                <!-- 危险操作区 -->
+                <div class="danger-zone">
+                    <h2>⚠️ 危险操作</h2>
+                    <div class="danger-actions">
+                        <button class="delete-domain-btn" id="deleteDomainBtn">删除此域名</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 返回首页链接 -->
+        <div class="back-link">
+            <a href="/">← 返回首页</a>
+        </div>
+
+        <!-- 页脚 -->
+        <footer class="footer">
+            <p>&copy; 2026 CHY免费域名注册平台 | 所有权利保留</p>
+        </footer>
+    </div>
+
+    <!-- 删除确认模态框 -->
+    <div class="modal" id="deleteModal" style="display: none;">
+        <div class="modal-content">
+            <h3>⚠️ 确认删除域名</h3>
+            <p>您确定要永久删除此域名吗？此操作不可撤销！</p>
+            <div class="modal-actions">
+                <button class="cancel-btn" id="cancelDelete">取消</button>
+                <button class="confirm-delete-btn" id="confirmDelete">确认删除</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/manage.js"></script>
+        <script src="/freeyumingzhucei/js/manage.js"></script>
+</body>
+</html>

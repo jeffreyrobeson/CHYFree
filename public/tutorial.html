@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>域名托管教程 - CHY免费域名注册平台</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        .tutorial-container {
+            background: rgba(15, 23, 42, 0.9);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 
+                0 8px 32px rgba(0, 0, 0, 0.3),
+                0 0 20px rgba(147, 51, 234, 0.2),
+                inset 0 0 20px rgba(147, 51, 234, 0.1);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(147, 51, 234, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* 动态边框效果 */
+        .tutorial-container::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #8b5cf6, #d946ef, #ec4899, #8b5cf6);
+            background-size: 400% 400%;
+            z-index: -1;
+            border-radius: 22px;
+            animation: gradientBorder 10s ease infinite;
+        }
+        
+        @keyframes gradientBorder {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .tutorial-section {
+            margin-bottom: 35px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid rgba(167, 139, 250, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .tutorial-section:hover {
+            border-bottom-color: rgba(0, 225, 255, 0.5);
+            transform: translateX(5px);
+        }
+        
+        .tutorial-section:last-child {
+            border-bottom: none;
+        }
+        
+        .provider-logo {
+            width: 40px;
+            height: 40px;
+            margin-right: 15px;
+            vertical-align: middle;
+            filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.5));
+        }
+        
+        .step {
+            margin: 20px 0;
+            padding: 15px;
+            background: rgba(30, 41, 59, 0.7);
+            border-radius: 12px;
+            border-left: 4px solid #8b5cf6;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .step::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(139, 92, 246, 0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .step:hover::before {
+            left: 100%;
+        }
+        
+        .step:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 8px 25px rgba(139, 92, 246, 0.4), 0 5px 15px rgba(0, 0, 0, 0.3);
+            border-left: 4px solid #00e1ff;
+            border-color: rgba(139, 92, 246, 0.6);
+        }
+        
+        .highlight {
+            background: rgba(167, 139, 250, 0.2);
+            padding: 5px 12px;
+            border-radius: 8px;
+            font-weight: 500;
+            color: #c084fc;
+            text-shadow: 0 0 8px rgba(192, 132, 252, 0.3);
+            border: 1px solid rgba(167, 139, 250, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .highlight:hover {
+            background: rgba(167, 139, 250, 0.3);
+            transform: scale(1.05);
+        }
+        
+        .tip {
+            background: rgba(16, 185, 129, 0.15);
+            border-left: 4px solid #10b981;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 12px 12px 0;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .tip::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(16, 185, 129, 0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .tip:hover::before {
+            left: 100%;
+        }
+        
+        .tip:hover {
+            transform: translateY(-2px) scale(1.01);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.3);
+        }
+        
+        .warning {
+            background: rgba(239, 68, 68, 0.15);
+            border-left: 4px solid #ef4444;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 12px 12px 0;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            box-shadow: 0 4px 15px rgba(239, 68, 68, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .warning::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(239, 68, 68, 0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .warning:hover::before {
+            left: 100%;
+        }
+        
+        .domain-info {
+            background: rgba(59, 130, 246, 0.15);
+            padding: 20px;
+            border-radius: 12px;
+            margin: 20px 0;
+            text-align: center;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .domain-info::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .domain-info:hover::before {
+            left: 100%;
+        }
+        
+        .domain-info h3 {
+            color: #60a5fa;
+            margin-bottom: 15px;
+            text-shadow: 0 0 10px rgba(96, 165, 250, 0.3);
+        }
+        
+        .step ul {
+            margin: 10px 0 0 20px;
+            padding-left: 15px;
+        }
+        
+        .step li {
+            margin: 8px 0;
+            line-height: 1.6;
+            position: relative;
+        }
+        
+        .step li::before {
+            content: '•';
+            color: #8b5cf6;
+            position: absolute;
+            left: -15px;
+            top: 0;
+            font-size: 1.2em;
+        }
+        
+        .tutorial-section h2 {
+            color: #a78bfa;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(167, 139, 250, 0.3);
+            text-shadow: 0 0 10px rgba(167, 139, 250, 0.3);
+            font-size: 1.6rem;
+        }
+        
+        .back-link {
+            text-align: center;
+            margin: 30px 0;
+        }
+        
+        .back-link a {
+            color: #00e1ff;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 12px 25px;
+            border-radius: 12px;
+            background: rgba(0, 225, 255, 0.1);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(0, 225, 255, 0.3);
+            text-shadow: 0 0 10px rgba(0, 225, 255, 0.5);
+            font-size: 1.1rem;
+            box-shadow: 
+                0 5px 15px rgba(0, 225, 255, 0.2),
+                inset 0 2px 10px rgba(0, 225, 255, 0.1);
+        }
+        
+        .back-link a:hover {
+            background: rgba(0, 225, 255, 0.2);
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 
+                0 8px 25px rgba(0, 225, 255, 0.4),
+                0 0 20px rgba(0, 225, 255, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 头部 -->
+        <header class="header">
+            <h1>🔗 域名托管教程</h1>
+            <p class="subtitle">将您的域名迁移到其他托管平台以获得更好的管理和性能</p>
+        </header>
+
+        <div class="tutorial-container">
+            <div class="domain-info">
+                <h3>您的域名信息</h3>
+                <p id="userDomain" style="font-size: 1.3em; font-weight: bold; color: #60a5fa; text-shadow: 0 0 10px rgba(96, 165, 250, 0.5);"></p>
+                <p style="color: #c0c0e0;">注册时间：<span id="regTime" style="color: #a0eaff;"></span></p>
+            </div>
+
+            <div class="tip">
+                <strong>💡 重要提醒：</strong>作为免费域名平台，CHY建议您了解以下域名管理选项，以获得更好的控制权和稳定性。
+            </div>
+
+            <div class="tutorial-section">
+                <h2>☁️ Cloudflare 托管教程（推荐新手）</h2>
+                <div class="step">
+                    <strong>步骤 1：</strong>访问 <a href="https://www.cloudflare.com" target="_blank" style="color: #00e1ff; text-decoration: none; text-shadow: 0 0 5px rgba(0, 225, 255, 0.5);">https://www.cloudflare.com</a> 并注册免费账户
+                </div>
+                <div class="step">
+                    <strong>步骤 2：</strong>点击 "Add a Site" 添加您的域名 <span class="highlight" id="domainForCF"></span>
+                </div>
+                <div class="step">
+                    <strong>步骤 3：</strong>选择免费套餐（Free Plan），足以满足个人使用
+                </div>
+                <div class="step">
+                    <strong>步骤 4：</strong>Cloudflare 会自动扫描您当前的 DNS 记录
+                </div>
+                <div class="step">
+                    <strong>步骤 5：</strong>在 DNS 设置页面，您可以根据需要添加记录：
+                    <ul>
+                        <li>如果您有服务器：A 记录 <span class="highlight">@</span> 指向 <span class="highlight"><a href="/dns-servers" style="color: #c084fc; text-decoration: none;">DNS服务器列表</a></span></li>
+                        <li>如果您使用GitHub Pages：添加CNAME记录 <span class="highlight">www</span> 指向 <span class="highlight"><span id="domainForWWW"></span></span></li>
+                        <li>如果您只是学习：可以暂时不添加任何记录</li>
+                    </ul>
+                </div>
+                <div class="step">
+                    <strong>步骤 6：</strong>回到 Cloudflare 仪表板，复制提供的两个 NS 记录
+                </div>
+                <div class="step">
+                    <strong>步骤 7：</strong>前往您的域名注册商，将域名的 NS 记录替换为 Cloudflare 提供的 NS 记录
+                </div>
+                <div class="tip">
+                    <strong>💡 小贴士：</strong>Cloudflare 提供免费的 CDN、DDoS 防护、SSL 证书等功能，非常适合个人网站使用，且界面友好，适合新手。
+                </div>
+            </div>
+
+            <!-- 公共DNS服务器信息 -->
+            <div class="tip">
+                <strong>💡 常用公共DNS服务器IP：</strong><br>
+                <div style="margin-top: 10px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 5px; font-family: monospace;">
+                    <span style="padding: 2px 5px; background: rgba(16, 185, 129, 0.2); border-radius: 3px;">114.114.114.114</span>
+                    <span style="padding: 2px 5px; background: rgba(16, 185, 129, 0.2); border-radius: 3px;">114.114.115.115</span>
+                    <span style="padding: 2px 5px; background: rgba(16, 185, 129, 0.2); border-radius: 3px;">223.5.5.5</span>
+                    <span style="padding: 2px 5px; background: rgba(16, 185, 129, 0.2); border-radius: 3px;">223.6.6.6</span>
+                    <span style="padding: 2px 5px; background: rgba(16, 185, 129, 0.2); border-radius: 3px;">180.76.76.76</span>
+                    <span style="padding: 2px 5px; background: rgba(16, 185, 129, 0.2); border-radius: 3px;">101.226.4.6</span>
+                    <span style="padding: 2px 5px; background: rgba(16, 185, 129, 0.2); border-radius: 3px;">123.125.81.6</span>
+                    <span style="padding: 2px 5px; background: rgba(16, 185, 129, 0.2); border-radius: 3px;">112.124.47.27</span>
+                    <span style="padding: 2px 5px; background: rgba(16, 185, 129, 0.2); border-radius: 3px;">114.215.126.16</span>
+                    <span style="padding: 2px 5px; background: rgba(16, 185, 129, 0.2); border-radius: 3px;">52.80.66.66</span>
+                    <span style="padding: 2px 5px; background: rgba(16, 185, 129, 0.2); border-radius: 3px;">117.50.11.11</span>
+                    <span style="padding: 2px 5px; background: rgba(16, 185, 129, 0.2); border-radius: 3px;">117.50.10.10</span>
+                    <span style="padding: 2px 5px; background: rgba(16, 185, 129, 0.2); border-radius: 3px;">52.80.52.52</span>
+                    <span style="padding: 2px 5px; background: rgba(16, 185, 129, 0.2); border-radius: 3px;">218.30.118.6</span>
+                    <span style="padding: 2px 5px; background: rgba(16, 185, 129, 0.2); border-radius: 3px;">140.207.198.6</span>
+                </div>
+            </div>
+
+            <div class="tutorial-section">
+                <h2>🌐 DNSPod 托管教程（国内推荐）</h2>
+                <div class="step">
+                    <strong>步骤 1：</strong>访问 <a href="https://www.dnspod.cn" target="_blank" style="color: #00e1ff; text-decoration: none; text-shadow: 0 0 5px rgba(0, 225, 255, 0.5);">https://www.dnspod.cn</a> 并登录账户
+                </div>
+                <div class="step">
+                    <strong>步骤 2：</strong>点击左侧菜单 "域名列表"，然后点击 "添加域名"
+                </div>
+                <div class="step">
+                    <strong>步骤 3：</strong>输入您的域名 <span class="highlight" id="domainForDP"></span> 并确认添加
+                </div>
+                <div class="step">
+                    <strong>步骤 4：</strong>在 DNS 记录页面，系统会显示默认的DNS记录
+                </div>
+                <div class="step">
+                    <strong>步骤 5：</strong>小白用户可按需添加记录：
+                    <ul>
+                        <li>如果您有服务器：添加A记录指向 <span class="highlight"><a href="/dns-servers" style="color: #c084fc; text-decoration: none;">DNS服务器列表</a></span></li>
+                        <li>如果您使用GitHub Pages：添加CNAME记录 <span class="highlight">www</span> 指向 <span class="highlight"><span id="domainForWWW3"></span></span></li>
+                        <li>如果您只是学习：可以保持默认设置不修改</li>
+                    </ul>
+                </div>
+                <div class="step">
+                    <strong>步骤 6：</strong>获取 DNSPod 提供的 NS 记录
+                </div>
+                <div class="step">
+                    <strong>步骤 7：</strong>前往您的域名注册商，将域名的 NS 记录替换为 DNSPod 提供的 NS 记录
+                </div>
+                <div class="tip">
+                    <strong>💡 小贴士：</strong>DNSPod 是国内访问速度较快的 DNS 服务商，特别适合面向中国用户的网站，操作界面为中文，更便于新手使用。
+                </div>
+            </div>
+
+            <div class="tutorial-section">
+                <h2> Alibaba Cloud 阿里云托管教程</h2>
+                <div class="step">
+                    <strong>步骤 1：</strong>访问 <a href="https://www.alibabacloud.com" target="_blank" style="color: #00e1ff; text-decoration: none; text-shadow: 0 0 5px rgba(0, 225, 255, 0.5);">https://www.alibabacloud.com</a> 并登录账户
+                </div>
+                <div class="step">
+                    <strong>步骤 2：</strong>进入 "Domain" 或 "DNS Management" 页面
+                </div>
+                <div class="step">
+                    <strong>步骤 3：</strong>点击 "Add Domain" 添加您的域名 <span class="highlight" id="domainForAli"></span>
+                </div>
+                <div class="step">
+                    <strong>步骤 4：</strong>按照指引完成域名添加过程
+                </div>
+                <div class="step">
+                    <strong>步骤 5：</strong>小白用户可按需添加记录：
+                    <ul>
+                        <li>如果您有服务器：添加A记录指向 <span class="highlight"><a href="/dns-servers" style="color: #c084fc; text-decoration: none;">DNS服务器列表</a></span></li>
+                        <li>如果您使用GitHub Pages：添加CNAME记录 <span class="highlight">www</span> 指向 <span class="highlight"><span id="domainForWWW2"></span></span></li>
+                        <li>如果您只是学习：可以保持默认设置不修改</li>
+                    </ul>
+                </div>
+                <div class="step">
+                    <strong>步骤 6：</strong>获取阿里云提供的 NS 记录
+                </div>
+                <div class="step">
+                    <strong>步骤 7：</strong>前往您的域名注册商，更新 NS 记录
+                </div>
+                <div class="tip">
+                    <strong>💡 小贴士：</strong>如果您的网站托管在阿里云服务器上，使用阿里云 DNS 服务可以获得更好的解析速度和稳定性，且在国内访问速度更快。
+                </div>
+            </div>
+
+            <div class="tutorial-section">
+                <h2>🛡️ 安全与注意事项</h2>
+                <div class="step">
+                    <strong>• 保护账户安全：</strong>为您的 DNS 托管账户设置强密码和双因素认证（如果服务支持）
+                </div>
+                <div class="step">
+                    <strong>• 备份 DNS 记录：</strong>迁移前务必备份当前的 DNS 记录（如果是从其他地方迁移）
+                </div>
+                <div class="step">
+                    <strong>• 监控解析状态：</strong>迁移后检查域名解析是否正常（可使用在线工具检测）
+                </div>
+                <div class="step">
+                    <strong>• 避免 DNS 劫持：</strong>定期检查 DNS 记录是否被恶意修改
+                </div>
+                <div class="step">
+                    <strong>• 耐心等待：</strong>DNS 更改可能需要几小时到48小时才能全球生效
+                </div>
+            </div>
+
+            <div class="tutorial-section">
+                <h2>💡 小白用户使用指南</h2>
+                <div class="step">
+                    <strong>• GitHub Pages：</strong>如果您想搭建个人网站，可以使用免费的 GitHub Pages 服务，将您的域名指向 GitHub Pages
+                </div>
+                <div class="step">
+                    <strong>• Netlify/Vercel：</strong>将静态网站部署到 Netlify 或 Vercel 等平台，然后绑定您的域名
+                </div>
+                <div class="step">
+                    <strong>• WordPress/Wix：</strong>使用这些建站平台创建网站，然后添加您的域名
+                </div>
+                <div class="step">
+                    <strong>• 学习用途：</strong>域名可以用于学习网络知识、搭建测试环境等
+                </div>
+                <div class="tip">
+                    <strong>💡 提示：</strong>作为初学者，您无需急于配置服务器，可以先熟悉域名的基本概念和使用方法。
+                </div>
+            </div>
+
+            <div class="tutorial-section">
+                <h2>🔄 平台使用说明</h2>
+                <div class="step">
+                    <strong>• 域名管理：</strong>即使迁移到其他平台，您仍可通过本平台使用注册时设置的密码管理域名信息
+                </div>
+                <div class="step">
+                    <strong>• 记录更新：</strong>迁移后，建议在新的 DNS 托管平台管理 DNS 记录
+                </div>
+                <div class="step">
+                    <strong>• 数据保留：</strong>CHY会在系统中保留您的域名信息以便管理
+                </div>
+                <div class="step">
+                    <strong>• 学习资源：</strong>遇到问题时，可以参考在线教程或加入技术社区寻求帮助
+                </div>
+                <div class="step">
+                    <strong>• DNS服务器：</strong>如需使用公共DNS服务器，可参考<a href="/dns-servers" style="color: #00e1ff; text-decoration: none;">公共DNS服务器列表</a>页面提供的详细信息
+                </div>
+            </div>
+        </div>
+
+        <!-- 返回链接 -->
+        <div class="back-link">
+            <a href="/">← 返回首页</a>
+        </div>
+
+        <!-- 页脚 -->
+        <footer class="footer">
+            <p>&copy; 2026 CHY免费域名注册平台 | 所有权利保留</p>
+        </footer>
+    </div>
+
+    <script>
+        // 从URL参数获取域名信息
+        function getUrlParameter(name) {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get(name);
+        }
+
+        // 设置页面内容
+        document.addEventListener('DOMContentLoaded', function() {
+            const domain = getUrlParameter('domain') || '您的域名';
+            const regTime = getUrlParameter('time') || '注册时间';
+            
+            document.getElementById('userDomain').textContent = domain;
+            document.getElementById('regTime').textContent = regTime;
+            document.getElementById('domainForCF').textContent = domain;
+            document.getElementById('domainForWWW').textContent = domain;
+            document.getElementById('domainForDP').textContent = domain;
+            document.getElementById('domainForWWW2').textContent = domain;
+            document.getElementById('domainForAli').textContent = domain;
+            document.getElementById('domainForWWW3').textContent = domain;
+        });
+    </script>
+</body>
+</html>
