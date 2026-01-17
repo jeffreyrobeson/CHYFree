@@ -23,7 +23,7 @@ class DomainManagementApp {
     // 更新页面标题和显示
     updatePageTitle() {
         document.getElementById('domainDisplay').textContent = 
-            `管理域名: ${this.currentSubdomain}.chy本尊.top`;
+            `管理域名: ${this.currentSubdomain}.你的域名`;
     }
 
     // 绑定事件
@@ -429,7 +429,7 @@ class DomainManagementApp {
 
     // 跳转到托管教程
     goToTutorial() {
-        const domain = `${this.currentSubdomain}.chy本尊.top`;
+        const domain = `${this.currentSubdomain}.你的域名`;
         const time = new Date(this.domainData.ownerInfo.createdAt).toLocaleString('zh-CN');
         
         // 根据当前路径决定跳转路径

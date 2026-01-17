@@ -8,7 +8,7 @@ module.exports = {
     env: {
       NODE_ENV: 'production',
       PORT: 3000,
-      PRIMARY_DOMAIN: 'chy本尊.top',
+      PRIMARY_DOMAIN: '你的域名',
       SECRET_KEY: process.env.SECRET_KEY || 'your-secret-key-here-change-in-production',
       TENCENT_SECRET_ID: process.env.TENCENT_SECRET_ID,
       TENCENT_SECRET_KEY: process.env.TENCENT_SECRET_KEY,

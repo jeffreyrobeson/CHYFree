@@ -25,7 +25,7 @@ class TencentDNSManager {
             },
         });
 
-        this.domain = process.env.PRIMARY_DOMAIN || 'chy本尊.top';
+        this.domain = process.env.PRIMARY_DOMAIN || '你的域名';
     }
 
     // 获取域名ID

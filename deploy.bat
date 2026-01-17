@@ -54,7 +54,7 @@ if not exist "data" (
 REM 检查环境配置文件是否存在，不存在则创建示例文件
 if not exist ".env" (
     echo 📝 创建示例环境配置文件...
-    echo PRIMARY_DOMAIN=chy本尊.top >> .env
+    echo PRIMARY_DOMAIN=你的域名 >> .env
     echo PORT=3000 >> .env
     echo NODE_ENV=production >> .env
     echo DNSPOD_SECRET_ID= >> .env

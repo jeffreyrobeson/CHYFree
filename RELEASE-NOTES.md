@@ -7,7 +7,7 @@
 ## 🚀 产品特性
 
 ### 核心功能
-- **免费二级域名注册**: 用户可免费注册 xxx.chy本尊.top 格式的二级域名
+- **免费二级域名注册**: 用户可免费注册 xxx.你的域名 格式的二级域名
 - **中文域名支持**: 支持中文、英文字母、数字、连字符、下划线组合的域名
 - **密码保护机制**: 注册后设置密码，后续可通过密码管理域名
 - **多路径访问**: 支持根路径和 /freeyumingzhucei 路径访问
@@ -55,7 +55,7 @@
 ### 配置文件
 编辑 `.env` 文件配置以下参数：
 ```
-PRIMARY_DOMAIN=chy本尊.top
+PRIMARY_DOMAIN=你的域名
 PORT=3000
 NODE_ENV=production
 DNSPOD_SECRET_ID=your_secret_id

@@ -17,7 +17,7 @@ module.exports = {
     
     // 域名配置
     domainConfig: {
-        mainDomain: process.env.MAIN_DOMAIN || 'chy本尊.top',
+        mainDomain: process.env.MAIN_DOMAIN || '你的域名',
         maxSubdomainLength: 50,
         allowedCharacters: /^[a-zA-Z0-9\u4e00-\u9fa5_-]+$/, // 支持中文、英文字母、数字、连字符、下划线
         forbiddenWords: ['admin', 'api', 'www', 'mail', 'ftp', 'test']

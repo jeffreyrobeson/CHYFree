@@ -58,8 +58,8 @@ PORT=3000
 NODE_ENV=production
 
 # 域名配置
-PRIMARY_DOMAIN=chy本尊.top
-MAIN_DOMAIN=chy本尊.top
+PRIMARY_DOMAIN=你的域名
+MAIN_DOMAIN=你的域名
 
 # 安全配置
 SECRET_KEY=chy_domain_registration_platform_secret_key_2026

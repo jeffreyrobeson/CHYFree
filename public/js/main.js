@@ -316,7 +316,7 @@ class DomainRegistrationApp {
                     window.location.href = `/dns-info`;
                     // 在DNS信息页面停留5秒后，再跳转到托管教程
                     setTimeout(() => {
-                        window.location.href = `/tutorial?domain=${formData.subdomain}.chy本尊.top&time=${new Date().toLocaleString('zh-CN')}`;
+                        window.location.href = `/tutorial?domain=${formData.subdomain}.你的域名&time=${new Date().toLocaleString('zh-CN')}`;
                     }, 8000);
                 }, 5000);
             } else {
