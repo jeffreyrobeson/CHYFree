@@ -109,7 +109,7 @@ body::after {
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
-    text-fill-color: transparent;
+    color: transparent;
     background-size: 400% 400%;
     position: relative;
     display: inline-block;
@@ -177,7 +177,7 @@ body::after {
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
-    text-fill-color: transparent;
+    color: transparent;
     font-size: 2rem;
     text-shadow: 0 0 10px rgba(0, 225, 255, 0.3);
 }
@@ -234,7 +234,7 @@ body::after {
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
-    text-fill-color: transparent;
+    color: transparent;
     font-size: 1.8rem;
     text-shadow: 0 0 10px rgba(0, 225, 255, 0.3);
 }
@@ -328,7 +328,7 @@ body::after {
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
-    text-fill-color: transparent;
+    color: transparent;
     font-size: 1.8rem;
     text-shadow: 0 0 10px rgba(0, 255, 184, 0.3);
 }

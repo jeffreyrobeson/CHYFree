@@ -10,9 +10,26 @@
 [![Version](https://img.shields.io/badge/version-1.0.0-green.svg)](RELEASE-NOTES.md)
 [![Node.js](https://img.shields.io/badge/node->=14.0.0-brightgreen.svg)](https://nodejs.org/)
 
+[![Deploy to Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://gitee.com/CHYbenzun666/CHYFreeyumingzhuce&env=PRIMARY_DOMAIN,PORT,NODE_ENV,TENCENT_SECRET_ID,TENCENT_SECRET_KEY&envDescription=Environment%20variables%20for%20the%20domain%20registration%20platform&envLink=https://gitee.com/CHYbenzun666/CHYFreeyumingzhuce/blob/main/.env)
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://gitee.com/CHYbenzun666/CHYFreeyumingzhuce)
+
 </div>
 
 ---
+
+## 🚀 一键部署
+
+点击下方按钮快速部署到腾讯云EdgeOne平台：
+[Deploy to Tencent Cloud EdgeOne](https://console.cloud.tencent.com/edgeone)
+
+### 支持的部署平台
+- **Vercel**：一键部署，自动构建，CDN加速（需要Fork到你的GitHud账号）
+- **Cloudflare Workers**：全球边缘网络，低延迟访问（需要Fork到你的GitHud账号）
+- **腾讯云EdgeOne**：智能DNS解析，DDoS防护，全球加速（需要Fork到你的GitHud/Gitee账号）
+
+## 关于域名真实性
+
+本平台使用本地存储管理用户注册的子域名信息，同时支持与真实DNS服务集成。用户注册的子域名（如 `xxx.chy本尊.top`）在本地系统中是唯一的，可通过配置真实DNS服务实现全球解析。
 
 ## ✨ 项目特色
 
@@ -44,6 +61,45 @@
 - Node.js >= 14.0.0
 - Windows/Linux/macOS
 
+### 云端部署
+一键部署到以下平台：
+
+**Vercel部署**：
+```bash
+# 通过Vercel CLI部署
+vercel --prod
+```
+
+**Cloudflare Workers部署**：
+```bash
+# 安装wrangler
+npm install -g wrangler
+
+# 登录并部署
+wrangler deploy
+```
+
+**腾讯云EdgeOne部署**：
+```bash
+# 1. 在腾讯云控制台开通EdgeOne服务
+# 2. 添加域名到EdgeOne
+# 3. 配置源站为部署的应用服务器
+# 4. 配置SSL证书
+# 5. 启用DDoS防护和WAF安全功能
+
+# 环境变量配置
+EDGEONE_ZONE_ID=your_zone_id
+EDGEONE_API_TOKEN=your_api_token
+EDGEONE_ACCOUNT_ID=your_account_id
+```
+
+**EdgeOne控制台配置**：
+1. 登录腾讯云控制台，进入EdgeOne服务
+2. 添加需要加速的域名
+3. 配置源站信息（指向应用部署的服务器IP或域名）
+4. 配置HTTPS证书（可使用EdgeOne提供的免费证书）
+5. 启用DDoS防护、WAF等安全功能
+
 ### 安装部署
 
 #### Windows一键部署
@@ -71,6 +127,18 @@ cp .env.example .env  # 编辑配置文件
 npm start
 ```
 
+#### Docker部署
+```bash
+# 构建镜像
+npm run docker:build
+
+# 运行容器
+npm run docker:run
+
+# 或使用Docker Compose
+npm run docker:compose
+```
+
 ### 访问应用
 启动后访问以下任一地址：
 - http://localhost:3000
@@ -81,6 +149,8 @@ npm start
 ## 🔧 配置说明
 
 ### 环境变量
+
+#### 本地部署
 ```env
 PRIMARY_DOMAIN=chy本尊.top          # 主域名
 PORT=3000                          # 服务端口
@@ -89,6 +159,18 @@ DNSPOD_SECRET_ID=your_secret_id   # DNSPod API密钥（可选）
 DNSPOD_SECRET_KEY=your_secret_key # DNSPod API密钥（可选）
 ALLOWED_ORIGINS=http://localhost:3000 # 允许的来源
 ```
+
+#### 云端部署
+云端部署时，这些环境变量将通过平台控制台配置：
+- **Vercel**：在项目设置中添加环境变量
+- **Cloudflare Workers**：在wrangler.toml中配置
+- **腾讯云EdgeOne**：在EdgeOne控制台的回源配置中设置环境变量
+
+#### 腾讯云EdgeOne特殊配置
+如需使用腾讯云EdgeOne的完整功能，还需配置：
+- **ZONE_ID**：域名空间ID
+- **API_TOKEN**：访问令牌
+- **ACCOUNT_ID**：账户ID
 
 ### 主要配置文件
 - `config/release.config.js` - 发布版本配置
@@ -124,6 +206,12 @@ ALLOWED_ORIGINS=http://localhost:3000 # 允许的来源
 ---
 
 ## 📖 使用指南
+
+### 云端部署后访问
+1. 部署完成后获取平台分配的域名
+2. 访问平台首页
+3. 配置环境变量中的PRIMARY_DOMAIN为主域名
+4. 系统即可开始运行
 
 ### 注册域名
 1. 访问网站首页
@@ -163,12 +251,19 @@ ALLOWED_ORIGINS=http://localhost:3000 # 允许的来源
 - HTML5 + CSS3 + JavaScript ES6+
 - 原生API调用
 - 响应式设计
+- 科技感UI设计
 
 ### 后端
 - Node.js + Express.js
 - JSON文件数据库
 - bcrypt密码加密
 - 腾讯云DNSPod API
+
+### 云端部署支持
+- **Vercel**：Serverless部署，自动扩缩容
+- **Cloudflare Workers**：边缘计算，全球低延迟
+- **腾讯云EdgeOne**：智能DNS解析、DDoS防护、全球加速
+- **Docker容器化**：支持容器化部署
 
 ---
 
@@ -178,9 +273,33 @@ ALLOWED_ORIGINS=http://localhost:3000 # 允许的来源
 
 ---
 
+## ☁️ 云端部署优势
+
+### 性能优化
+- **全球CDN**：通过Vercel、Cloudflare、腾讯云EdgeOne等平台的全球CDN网络，确保全球用户快速访问
+- **边缘计算**：利用边缘节点处理请求，降低延迟
+- **智能调度**：EdgeOne提供基于用户位置的智能DNS解析
+- **自动扩缩容**：根据流量自动调整资源
+
+### 安全性
+- **DDoS防护**：腾讯云EdgeOne提供高达T级的DDoS防护
+- **HTTPS**：自动配置SSL证书
+- **WAF防护**：Web应用防火墙保护
+- **智能安全**：EdgeOne提供Bot管理、CC防护等高级安全功能
+
+### 可靠性
+- **高可用架构**：EdgeOne提供99.9%的服务可用性保障
+- **多线路接入**：支持BGP多线接入，确保全国访问质量
+
 ## 🤝 贡献
 
 欢迎提交Issue和Pull Request来改进项目。
+
+## 📚 更多文档
+
+- [部署指南](DEPLOYMENT_GUIDE.md)
+- [腾讯云EdgeOne部署指南](EDGEONE_DEPLOYMENT.md)
+- [真实域名集成说明](REAL_DOMAIN_INTEGRATION.md)
 
 ---
 

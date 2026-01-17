@@ -8,7 +8,14 @@
     "dev": "nodemon server.js",
     "test": "jest",
     "deploy": "node deploy.bat",
-    "setup": "npm install && mkdir data"
+    "setup": "npm install && mkdir data",
+    "docker:build": "docker build -t chy-domain-registration .",
+    "docker:run": "docker run -p 3000:3000 chy-domain-registration",
+    "docker:compose": "docker-compose up -d",
+    "deploy:vercel": "vercel --prod",
+    "deploy:cloudflare": "wrangler deploy",
+    "deploy:edgeone": "echo '请在腾讯云EdgeOne控制台进行配置'",
+    "docs:edgeone": "echo '查看腾讯云EdgeOne部署指南: EDGEONE_DEPLOYMENT.md'"
   },
   "keywords": [
     "domain",

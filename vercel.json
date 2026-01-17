@@ -1,0 +1,23 @@
+{
+  "version": 2,
+  "name": "chy-domain-registration",
+  "builds": [
+    {
+      "src": "server.js",
+      "use": "@vercel/node"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "server.js"
+    }
+  ],
+  "env": {
+    "NODE_ENV": "production",
+    "PORT": "3000"
+  },
+  "github": {
+    "enabled": true
+  }
+}

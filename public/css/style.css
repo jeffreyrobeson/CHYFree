@@ -105,9 +105,9 @@ body::after {
     animation: enhancedGlow 2s ease-in-out infinite alternate;
     background: linear-gradient(45deg, #00dbde, #fc00ff, #00ffb8, #00dbde);
     -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: transparent;
     background-clip: text;
-    text-fill-color: transparent;
+    color: transparent;
     background-size: 400% 400%;
     position: relative;
     display: inline-block;
@@ -219,9 +219,9 @@ body::after {
     font-weight: bold;
     background: linear-gradient(45deg, #00dbde, #fc00ff, #00ffb8);
     -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: transparent;
     background-clip: text;
-    text-fill-color: transparent;
+    color: transparent;
     margin-bottom: 8px;
     text-shadow: 0 0 15px rgba(0, 219, 222, 0.5);
     animation: pulseNumber 2s ease-in-out infinite;
@@ -277,9 +277,9 @@ body::after {
     font-size: 2.2rem;
     background: linear-gradient(45deg, #00e1ff, #00ffb8);
     -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: transparent;
     background-clip: text;
-    text-fill-color: transparent;
+    color: transparent;
     text-shadow: 0 0 10px rgba(0, 225, 255, 0.3);
 }
 
@@ -539,9 +539,9 @@ body::after {
     color: #e0e0ff;
     background: linear-gradient(45deg, #a78bfa, #c084fc);
     -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: transparent;
     background-clip: text;
-    text-fill-color: transparent;
+    color: transparent;
     font-size: 2.2rem;
     text-shadow: 0 0 10px rgba(167, 139, 250, 0.3);
 }

@@ -1,0 +1,39 @@
+{
+  "name": "chy-domain-registration",
+  "description": "CHY免费域名注册平台 - 腾讯云EdgeOne部署配置",
+  "zoneId": "${EDGEONE_ZONE_ID}",
+  "accountId": "${EDGEONE_ACCOUNT_ID}",
+  "dnsRecords": [
+    {
+      "type": "A",
+      "name": "@",
+      "content": "your-server-ip",
+      "ttl": 600,
+      "proxied": true
+    },
+    {
+      "type": "A",
+      "name": "www",
+      "content": "your-server-ip",
+      "ttl": 600,
+      "proxied": true
+    }
+  ],
+  "ssl": {
+    "method": "dv",
+    "type": "full"
+  },
+  "cache": {
+    "level": "aggressive",
+    "browserCacheTtl": 7200
+  },
+  "security": {
+    "waf": "on",
+    "ddos": "advanced",
+    "botManagement": "on"
+  },
+  "routing": {
+    "ipv4": "on",
+    "ipv6": "on"
+  }
+}

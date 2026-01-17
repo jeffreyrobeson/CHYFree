@@ -2,14 +2,17 @@ const fs = require('fs');
 const path = require('path');
 const bcrypt = require('bcryptjs');
 const TencentDNSManager = require('../utils/TencentDNSManager');
+const TencentEdgeOneManager = require('../utils/TencentEdgeOneManager');
 const config = require('../../config/release.config');
 
 class DomainModel {
     constructor() {
         this.dataPath = config.storage.filePath;
         this.dnsManager = null;
+        this.edgeOneManager = null;
         this.config = config;
         this.initDNSManager();
+        this.initEdgeOneManager();
         this.ensureDataFile();
     }
 
@@ -21,6 +24,21 @@ class DomainModel {
         } catch (error) {
             console.warn('⚠️ DNS管理器初始化失败:', error.message);
             console.log('ℹ️ 系统将以离线模式运行（仅本地存储）');
+        }
+    }
+
+    // 初始化EdgeOne管理器
+    initEdgeOneManager() {
+        try {
+            this.edgeOneManager = new TencentEdgeOneManager();
+            if (this.edgeOneManager.isEnabled()) {
+                console.log('✅ EdgeOne管理器初始化成功');
+            } else {
+                console.log('ℹ️ EdgeOne管理器未配置');
+            }
+        } catch (error) {
+            console.warn('⚠️ EdgeOne管理器初始化失败:', error.message);
+            console.log('ℹ️ 系统将继续运行，但不包含EdgeOne功能');
         }
     }
 
@@ -87,41 +105,93 @@ class DomainModel {
 
     // 同步DNS记录到真实DNS服务
     async syncDNSToRealService(subdomain, dnsRecords) {
-        if (!this.dnsManager) {
-            console.log('ℹ️ DNS管理器未配置，跳过真实DNS同步');
-            return { success: false, message: 'DNS管理器未配置' };
-        }
+        const results = [];
+        
+        // 同步到DNSPod
+        if (this.dnsManager) {
+            try {
+                // 先获取现有记录
+                const existingRecords = await this.dnsManager.getSubdomainRecords(subdomain);
+                
+                // 删除旧记录
+                for (const record of existingRecords) {
+                    await this.dnsManager.deleteRecord(record.RecordId);
+                }
 
-        try {
-            // 先获取现有记录
-            const existingRecords = await this.dnsManager.getSubdomainRecords(subdomain);
-            
-            // 删除旧记录
-            for (const record of existingRecords) {
-                await this.dnsManager.deleteRecord(record.RecordId);
+                // 创建新记录
+                const dnsResults = await this.dnsManager.batchCreateRecords(subdomain, dnsRecords);
+                
+                const successCount = dnsResults.filter(r => r.success).length;
+                const totalCount = dnsResults.length;
+                
+                console.log(`📊 DNSPod同步结果: ${successCount}/${totalCount} 条记录同步成功`);
+                
+                results.push({
+                    provider: 'DNSPod',
+                    success: successCount > 0,
+                    message: `DNSPod: 成功同步 ${successCount}/${totalCount} 条DNS记录`,
+                    details: dnsResults
+                });
+            } catch (error) {
+                console.error('DNSPod同步失败:', error);
+                results.push({
+                    provider: 'DNSPod',
+                    success: false,
+                    message: `DNSPod同步失败: ${error.message}`,
+                    error: error.message
+                });
             }
-
-            // 创建新记录
-            const results = await this.dnsManager.batchCreateRecords(subdomain, dnsRecords);
-            
-            const successCount = results.filter(r => r.success).length;
-            const totalCount = results.length;
-            
-            console.log(`📊 DNS同步结果: ${successCount}/${totalCount} 条记录同步成功`);
-            
-            return {
-                success: successCount > 0,
-                message: `成功同步 ${successCount}/${totalCount} 条DNS记录`,
-                details: results
-            };
-        } catch (error) {
-            console.error('DNS同步失败:', error);
-            return {
-                success: false,
-                message: `DNS同步失败: ${error.message}`,
-                error: error.message
+        }
+        
+        // 同步到EdgeOne
+        if (this.edgeOneManager && this.edgeOneManager.isEnabled()) {
+            try {
+                // 将DNS记录转换为EdgeOne格式
+                const edgeOneRecords = dnsRecords.map(record => ({
+                    name: `${subdomain}.${this.config.domainConfig.mainDomain}`,
+                    type: record.type,
+                    content: record.value,
+                    ttl: record.ttl || 600
+                }));
+                
+                const edgeOneResults = await this.edgeOneManager.batchCreateRecords(edgeOneRecords);
+                
+                console.log(`📊 EdgeOne同步结果: ${edgeOneResults.summary}`);
+                
+                results.push({
+                    provider: 'EdgeOne',
+                    success: edgeOneResults.success,
+                    message: `EdgeOne: ${edgeOneResults.summary}`,
+                    details: edgeOneResults.results
+                });
+            } catch (error) {
+                console.error('EdgeOne同步失败:', error);
+                results.push({
+                    provider: 'EdgeOne',
+                    success: false,
+                    message: `EdgeOne同步失败: ${error.message}`,
+                    error: error.message
+                });
+            }
+        }
+        
+        // 如果都没有配置，返回本地存储信息
+        if (results.length === 0) {
+            console.log('ℹ️ 未配置任何外部DNS服务，仅使用本地存储');
+            return { 
+                success: true, 
+                message: '仅使用本地存储，未配置外部DNS服务',
+                details: []
             };
         }
+        
+        const overallSuccess = results.some(r => r.success);
+        
+        return {
+            success: overallSuccess,
+            message: `多DNS服务同步完成: ${results.map(r => r.message).join('; ')}`,
+            details: results
+        };
     }
 
     // 创建新域名记录
@@ -260,9 +330,25 @@ class DomainModel {
                 for (const record of existingRecords) {
                     await this.dnsManager.deleteRecord(record.RecordId);
                 }
-                console.log(`✅ 已从真实DNS服务删除子域名: ${subdomain}`);
+                console.log(`✅ 已从DNSPod服务删除子域名: ${subdomain}`);
             } catch (error) {
-                console.error('删除真实DNS记录失败:', error);
+                console.error('删除DNSPod记录失败:', error);
+            }
+        }
+        
+        // 从EdgeOne删除记录
+        if (this.edgeOneManager && this.edgeOneManager.isEnabled()) {
+            try {
+                // 获取EdgeOne中的DNS记录并删除
+                const records = await this.edgeOneManager.getDNSRecords(`${subdomain}.${this.config.domainConfig.mainDomain}`);
+                if (records.success && records.result) {
+                    for (const record of records.result) {
+                        await this.edgeOneManager.deleteDNSRecord(record.id);
+                    }
+                    console.log(`✅ 已从EdgeOne服务删除子域名: ${subdomain}`);
+                }
+            } catch (error) {
+                console.error('删除EdgeOne记录失败:', error);
             }
         }
 
